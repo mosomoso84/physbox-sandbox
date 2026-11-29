@@ -2,31 +2,32 @@
 
 A complete, original physics sandbox that runs offline in a desktop browser
 from static files only — no library, no network request, no build step.
-Open `game/index.html` (or `node serve.ts` and visit localhost) and play.
+Open `game/index.html` (or run `node serve.ts` and visit localhost) and play.
 
 ## What's simulated
 
-- **Cellular sand field** (320×180 cells): sand piles and avalanches, water and
-  oil flow and spread, stone and ice as solids, wood that burns, fire that
-  spreads through flammable material and dies in water, acid that dissolves
-  stone and wood, smoke that rises and fades.
-- **Rigid bodies**: oriented boxes (crates, planks) and circles (balls, wheels,
-  balloons, bullets) with a sequential-impulse solver, friction, restitution,
-  positional correction, and SAT (OBB) collision detection.
-- **Joints**: link any two bodies (distance/pin constraints) — chains, bridges,
-  chassis + wheels.
-- **Vehicles**: wheels are driven by a motor while you hold A/D; friction with
-  the ground and sand makes linked carts actually drive.
-- **Rockets**: hold W — thrust along the body axis plus live exhaust particles;
-  link one to a plank and it becomes a flying machine.
+- **Cellular sand field** (320×180 cells): sand piles and avalanches, water
+  and oil flow and spread, stone and ice as solids, wood that burns, fire
+  that spreads through flammable material and dies in water, acid that
+  dissolves stone and wood, smoke that rises and fades.
+- **Rigid bodies**: oriented boxes (crates, planks) and circles (balls,
+  wheels, balloons, bullets) with a sequential-impulse solver, friction,
+  restitution, positional correction, and SAT (OBB) collision detection.
+- **Joints**: link any two bodies (distance/pin constraints) — chains,
+  bridges, chassis + wheels.
+- **Vehicles**: wheels are driven by a motor while you hold A/D; friction
+  with the ground and sand makes linked carts actually drive.
+- **Rockets**: hold W — thrust along the body axis plus live exhaust
+  particles; link one to a plank and it becomes a flying machine.
 - **Balloons**: negative gravity, buoyant against the ceiling.
-- **Fluid buoyancy & drag**: bodies float, bob and slow down in water, oil, acid.
-- **Gun**: a turret with a heat-cooldown fires dense bullets that drill holes
-  through sand, ricochet, and carry energy into bodies.
+- **Fluid buoyancy & drag**: bodies float, bob and slow down in water, oil,
+  acid.
+- **Gun**: a turret with a heat-cooldown fires dense bullets that drill
+  holes through sand, ricochet, and carry energy into bodies.
 - **Explosions**: right-click — radial sand excavation plus impulse blast on
   every body; breakable crates lose HP and burst.
-- **Body–sand interaction**: solid sand supports bodies; fast bodies crush and
-  dig cells as they plough through the pile.
+- **Body–sand interaction**: solid sand supports bodies; fast bodies crush
+  and dig cells as they plough through the pile.
 
 ## Controls
 
@@ -41,15 +42,16 @@ Open `game/index.html` (or `node serve.ts` and visit localhost) and play.
 | hold W | ignite every rocket |
 | right-click | explode at the cursor |
 | mouse wheel | brush / spawn size |
-| Space | pause · F | clear all bodies |
+| Space | pause |
+| F | clear all bodies |
 
 ## Deterministic demo shots
 
 `?shot=start&seed=N` builds a world (stone towers, a jointed plank bridge, a
 crate castle, a linked cart, a rocket, balloons over a pond); `?shot=play`
-drives the cart, ignites the rocket, fires the gun and blows the bridge;
-`?shot=end` rains acid on the castle and chain-detonates it. The simulation is
-seeded (mulberry32) so the same seed replays the same world.
+drives the cart, ignites the rocket, fires the gun and blows the bridge up;
+`?shot=end` rains acid on the castle and chain-detonates it. The simulation
+is seeded (mulberry32) so the same seed replays the same world.
 
 ## Layout
 
@@ -60,4 +62,5 @@ seeded (mulberry32) so the same seed replays the same world.
 
 Written from scratch: the sand cellular automaton, the SAT/impulse rigid-body
 solver, the joint solver, the tools and the renderer. Roughly 700 lines of
-ES-module JavaScript.
+plain browser JavaScript (classic scripts, no modules), so the entry page
+opens directly from `file://`.

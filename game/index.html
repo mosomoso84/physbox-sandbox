@@ -1,11 +1,16 @@
 <!doctype html>
+<!--
+  Physbox entry page. Classic scripts (no ES modules) so the game runs
+  straight from file:// with no server and no build step.
+  Load order matters: sand -> rigid -> shots -> game.
+-->
 <html>
 <head>
 <meta charset="utf-8">
 <title>Physbox — Physics Sandbox</title>
 <style>
-  html,body{margin:0;padding:0;background:#101418;overflow:hidden}
-  canvas{display:block;cursor:crosshair}
+  html, body { margin: 0; padding: 0; background: #101418; overflow: hidden; }
+  canvas { display: block; cursor: crosshair; }
 </style>
 </head>
 <body>
